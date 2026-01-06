@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Register | SB-NOTES{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-box">
+        <div id="step-terms">
+            <h2>Terms & Conditions</h2>
+            <p class="copyright-text">© 2026 SB-NOTES - Legal Agreement</p>
+            <div class="terms-box">
+                <h3>Welcome to SB-NOTES</h3>
+                <p><strong>Last Updated:</strong> 05 January 2026</p>
+                <p>Welcome to SB-NOTES. By accessing or using our website, services, or content, you agree to comply with and be bound by the following Terms and Conditions.</p>
+                <p><strong>1. User Eligibility:</strong> You confirm that the information provided is true and accurate. © 2026 SB-NOTES</p>
+                <p><strong>2. Security:</strong> Taking screenshots, screen recording, or copying content is strictly prohibited. Violations (10 attempts) lead to a permanent ban. © 2026 SB-NOTES</p>
+                <p><strong>3. Payments:</strong> All payments of ₹100 are final. © 2026 SB-NOTES</p>
+            </div>
+            <div class="agree-section">
+                <input type="checkbox" id="agreeCheck">
+                <label for="agreeCheck">I agree to the Terms & Conditions. © 2026 SB-NOTES</label>
+            </div>
+            <button id="btnContinue" class="btn-auth" onclick="showForm()">Continue</button>
+        </div>
+
+        <form id="details-form" style="display: none;" method="POST" action="/register-user">
+            <h2>Student Registration</h2>
+            <p class="copyright-text">© 2026 SB-NOTES Secure Registration</p>
+            
+            <div class="form-row">
+                <input type="text" name="first_name" placeholder="First Name" required>
+                <input type="text" name="last_name" placeholder="Last Name" required>
+            </div>
+            <input type="email" name="email" placeholder="Registration Email" required>
+            <input type="tel" name="mobile" placeholder="Mobile Number" required>
+            <input type="password" name="password" placeholder="Password" required>
+            
+            <button type="submit" class="btn-auth">Register & Send OTP</button>
+        </form>
+
+        {% if show_otp %}
+        <div id="otp-section">
+            <h2>Verify OTP</h2>
+            <p class="copyright-text">OTP Sent to Email © 2026 SB-NOTES</p>
+            <form action="/verify-otp" method="POST">
+                <input type="text" name="otp" maxlength="4" class="otp-input" placeholder="0000" required>
+                <div id="timer-box">Expires in: <span id="timer">05:00</span></div>
+                <button type="submit" class="btn-auth">Verify Account</button>
+            </form>
+            <button id="resendBtn" class="btn-secondary" style="display:none;" onclick="window.location.reload()">Resend OTP</button>
+        </div>
+        <input type="hidden" id="otp_active" value="true">
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .auth-container { display: flex; justify-content: center; min-height: 80vh; align-items: center; }
+    .auth-box { background: #fff; padding: 40px; border-radius: 15px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); width: 100%; max-width: 450px; text-align: center; }
+    .copyright-text { font-size: 11px; color: #95a5a6; margin-bottom: 20px; text-transform: uppercase; }
+    .terms-box { height: 180px; overflow-y: auto; border: 1px solid #eee; padding: 15px; text-align: left; font-size: 13px; background: #fafafa; margin-bottom: 15px; }
+    .form-row { display: flex; gap: 10px; }
+    input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-family: inherit; }
+    .btn-auth { width: 100%; padding: 14px; background: #2c3e50; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .btn-auth:hover { background: #34495e; }
+    .agree-section { margin-bottom: 20px; font-size: 14px; }
+    .otp-input { font-size: 24px; letter-spacing: 10px; text-align: center; border-bottom: 2px solid #2c3e50; }
+    #timer-box { color: #e74c3c; font-weight: bold; margin-bottom: 15px; }
+    .btn-secondary { background: none; border: 1px solid #2c3e50; padding: 10px; width: 100%; cursor: pointer; margin-top: 10px; border-radius: 8px; }
+</style>
+
+<script>
+    function showForm() {
+        const check = document.getElementById('agreeCheck');
+        if (!check.checked) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Terms Required',
+                text: 'Please accept the Terms & Conditions to proceed. © 2026 SB-NOTES'
+            });
+            return;
+        }
+        document.getElementById('step-terms').style.display = 'none';
+        document.getElementById('details-form').style.display = 'block';
+    }
+
+    // Timer Logic without VS Code Errors
+    document.addEventListener('DOMContentLoaded', () => {
+        const otpActive = document.getElementById('otp_active');
+        if (otpActive && otpActive.value === "true") {
+            let timeLeft = 300; // 5 Minutes
+            const timerSpan = document.getElementById('timer');
+            const resendBtn = document.getElementById('resendBtn');
+
+            const interval = setInterval(() => {
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                timerSpan.textContent = `${mins}:${secs < 10 ? '0' + secs : secs}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(interval);
+                    timerSpan.textContent = "Expired";
+                    resendBtn.style.display = "block";
+                }
+                timeLeft--;
+            }, 1000);
+        }
+    });
+</script>
+{% endblock %}

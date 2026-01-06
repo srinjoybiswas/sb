@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SB-NOTES{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    {% if not student.profile_pic and nag_user %}
+    <div class="profile-alert" id="profileNag">
+        <div class="alert-content">
+            <i class="fas fa-user-circle"></i>
+            <span>It looks like you haven't uploaded a profile picture yet! Please update your profile. © 2026 SB-NOTES</span>
+            <div class="nag-btns">
+                <button onclick="location.href='/profile'" class="btn-nag">Update Now</button>
+                <button onclick="closeNag()" class="btn-close">Skip for Now</button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="dashboard-header">
+        <div class="user-welcome">
+            <h1>Welcome, {{ student.first_name }}!</h1>
+            <p>User ID: {{ student.user_id }} | © 2026 SB-NOTES</p>
+        </div>
+        <div class="theme-toggle">
+            <button onclick="toggleTheme()" class="btn-theme">
+                <i class="fas fa-adjust"></i> Change Theme
+            </button>
+        </div>
+    </div>
+
+    <section class="selection-area">
+        <h3>Find Your Study Material</h3>
+        <p class="copyright-text">© 2026 SB-NOTES Secure Library</p>
+        
+        <form action="/dashboard" method="GET" class="filter-form">
+            <select name="dept" required>
+                <option value="">Select Department</option>
+                {% for dept_name in admin_departments %}
+                    <option value="{{ dept_name }}" {% if current_dept == dept_name %}selected{% endif %}>
+                        {{ dept_name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <select name="sem" required>
+                <option value="">Select Semester</option>
+                {% for i in range(1, 9) %}
+                <option value="{{ i }}" {% if current_sem == i|string %}selected{% endif %}>Semester {{ i }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="btn-search">Show Notes</button>
+        </form>
+    </section>
+
+    <section class="notes-display">
+        {% if not request.args.get('dept') %}
+            <div class="empty-state">
+                <i class="fas fa-search"></i>
+                <p>Please select your Department and Semester to view notes. © 2026 SB-NOTES</p>
+            </div>
+        {% elif notes %}
+            <div class="notes-grid">
+                {% for note in notes %}
+                <div class="note-card">
+                    <div class="note-icon"><i class="fas fa-file-pdf"></i></div>
+                    <h4>{{ note.subject_name }}</h4>
+                    <p>Module: {{ note.module_no }}</p>
+                    <p class="price">Price: {% if note.is_paid %}₹100{% else %}FREE{% endif %}</p>
+                    <p class="copyright-tag">© 2026 SB-NOTES</p>
+                    <a href="/read-note/{{ note.id }}" class="btn-read">Read Notes</a>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-notes">
+                <img src="https://cdn-icons-png.flaticon.com/512/6134/6134065.png" alt="No notes" width="100">
+                <h2>Sorry, no notes found for this selection.</h2>
+                <p>Please check back later or contact your admin. © 2026 SB-NOTES</p>
+            </div>
+        {% endif %}
+    </section>
+
+    <div class="view-all-box">
+        <a href="/view-all-notes" class="btn-all">View Notes from Other Semesters</a>
+        <p class="copyright-text">© 2026 SB-NOTES</p>
+    </div>
+</div>
+
+<style>
+    .dashboard-container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+    
+    /* Nag Bar Styles */
+    .profile-alert { background: #fff3cd; border: 1px solid #ffeeba; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .alert-content { display: flex; align-items: center; justify-content: space-between; gap: 15px; font-size: 14px; color: #856404; }
+    .nag-btns { display: flex; gap: 10px; }
+    .btn-nag { background: #856404; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: 600; }
+    .btn-close { background: transparent; border: 1px solid #856404; color: #856404; padding: 8px 10px; border-radius: 4px; cursor: pointer; }
+
+    .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 2px solid #eee; padding-bottom: 20px; }
+    .user-welcome h1 { margin: 0; color: #2c3e50; }
+    
+    /* Filter Form */
+    .filter-form { display: flex; gap: 15px; margin-top: 15px; background: rgba(0,0,0,0.03); padding: 20px; border-radius: 10px; flex-wrap: wrap; }
+    select, .btn-search { padding: 12px; border-radius: 6px; border: 1px solid #ddd; flex: 1; min-width: 200px; }
+    .btn-search { background: #2c3e50; color: white; cursor: pointer; font-weight: 600; transition: 0.3s; border: none; }
+    .btn-search:hover { background: #34495e; }
+
+    /* Notes Grid */
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 25px; margin-top: 30px; }
+    .note-card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border: 1px solid #efefef; transition: 0.3s; }
+    .note-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+    .note-icon { font-size: 45px; color: #e74c3c; margin-bottom: 15px; }
+    .price { font-weight: bold; color: #27ae60; font-size: 1.1rem; margin: 10px 0; }
+    .btn-read { display: block; margin-top: 15px; background: #3498db; color: white; padding: 12px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: 0.3s; }
+    .btn-read:hover { background: #2980b9; }
+
+    .no-notes, .empty-state { text-align: center; padding: 60px 20px; color: #7f8c8d; }
+    .copyright-text, .copyright-tag { font-size: 10px; color: #bdc3c7; margin-top: 5px; text-transform: uppercase; letter-spacing: 1px; }
+    
+    .view-all-box { margin-top: 50px; text-align: center; border-top: 1px solid #eee; padding-top: 30px; }
+    .btn-all { color: #3498db; font-weight: 600; text-decoration: none; font-size: 0.95rem; }
+    
+    /* Dark Theme Support */
+    body.dark-theme { background-color: #1a1a1a; color: #e0e0e0; }
+    .dark-theme .note-card { background: #2d2d2d; border-color: #444; color: white; }
+    .dark-theme .dashboard-header { border-bottom-color: #333; }
+</style>
+
+<script>
+    function toggleTheme() {
+        document.body.classList.toggle('dark-theme');
+        const isDark = document.body.classList.contains('dark-theme');
+        localStorage.setItem('theme-pref', isDark ? 'dark-theme' : 'light-theme');
+    }
+
+    function closeNag() {
+        const nag = document.getElementById('profileNag');
+        if(nag) nag.style.display = 'none';
+    }
+
+    // Auto-apply saved theme preference
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('theme-pref');
+        if(savedTheme === 'dark-theme') {
+            document.body.classList.add('dark-theme');
+        }
+    });
+</script>
+{% endblock %}

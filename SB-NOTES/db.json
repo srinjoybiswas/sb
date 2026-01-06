@@ -1,0 +1,59 @@
+{
+    "site_config": {
+        "is_online": true,
+        "reason": "Maintenance",
+        "auto_on": null
+    },
+    "students": [
+        {
+            "user_id": "srinjoy.biswas@sbnotes.log",
+            "first_name": "srinjoy",
+            "last_name": "biswas",
+            "email": "srinjoyb2004@gmail.com",
+            "mobile": "09123955581",
+            "password": "12345678",
+            "reg_date": "2026-01-05",
+            "violations": 0,
+            "status": "temp_blocked",
+            "department": "BCA",
+            "profile_pic": "srinjoy.biswas.jpg",
+            "unblock_at": "2026-01-06 12:06:45"
+        },
+        {
+            "user_id": "srinjoy.biswas@sbnotes.log",
+            "first_name": "srinjoy",
+            "last_name": "biswas",
+            "email": "srinjoyy.biswass@gmail.com",
+            "mobile": "09123955581",
+            "password": "12345",
+            "reg_date": "2026-01-05",
+            "profile_pic": null,
+            "violations": 0,
+            "status": "active"
+        }
+    ],
+    "admins": [
+        {
+            "full_name": "Main Admin",
+            "email": "admin@28",
+            "password": "Bca_145",
+            "role": "main"
+        },
+        {
+            "full_name": "srinjoy biswas",
+            "email": "srinjoyy.biswass@gmail.com",
+            "mobile": "09123955581",
+            "password": "SB_Admin_2026",
+            "role": "staff"
+        },
+        {
+            "full_name": "srinjoy biswas",
+            "email": "srinjoyy.biswass@gmail.com",
+            "mobile": "09123955581",
+            "password": "SB_Admin_2026",
+            "role": "staff"
+        }
+    ],
+    "departments": {},
+    "notes": []
+}

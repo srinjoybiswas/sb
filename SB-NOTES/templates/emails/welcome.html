@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .email-wrapper {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid #dcdde1;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .header {
+            background-color: #2c3e50;
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+        .content {
+            padding: 40px;
+            color: #2f3640;
+            line-height: 1.6;
+        }
+        .credential-box {
+            background-color: #f1f2f6;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .credential-item {
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        .code-text {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2980b9;
+        }
+        .btn-login {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #2c3e50;
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .footer {
+            background-color: #f9f9f9;
+            padding: 20px;
+            text-align: center;
+            font-size: 11px;
+            color: #7f8c8d;
+            border-top: 1px solid #eeeeee;
+        }
+        .copyright {
+            margin-top: 10px;
+            font-weight: 600;
+            color: #95a5a6;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <div class="header">
+            <h1 style="margin:0;">Welcome to SB-NOTES</h1>
+            <p style="margin:10px 0 0 0; font-size: 16px;">Empowering Your Academic Journey</p>
+        </div>
+
+        <div class="content">
+            <h2 style="color: #2c3e50;">Registration Successful!</h2>
+            <p>Dear {{ first_name }},</p>
+            <p>Your account has been successfully created. Below are your official login credentials for the portal. Please keep them safe. © 2026 SB-NOTES</p>
+            
+            <div class="credential-box">
+                <div class="credential-item">
+                    <strong>Official User ID:</strong><br>
+                    <span class="code-text">{{ user_id }}</span>
+                </div>
+                <div class="credential-item">
+                    <strong>Your Password:</strong><br>
+                    <span class="code-text">{{ password }}</span>
+                </div>
+            </div>
+
+            <p style="text-align: center;">
+                <a href="https://sbnotes.log/login" class="btn-login">Login to Dashboard</a>
+            </p>
+
+            <p style="font-size: 13px; color: #e67e22;"><strong>Security Notice:</strong> Sharing these credentials with anyone is strictly prohibited. Misuse of the account will lead to a permanent ban from the platform. © 2026 SB-NOTES</p>
+        </div>
+
+        <div class="footer">
+            <p>This is a system-generated welcome mail from the <strong>SB-NOTES Machine</strong>.</p>
+            <p>Any unauthorized use of materials is strictly prohibited. © 2026 SB-NOTES</p>
+            <div class="copyright">© 2026 SB-NOTES. ALL RIGHTS RESERVED.</div>
+            <p style="font-size: 9px; margin-top: 5px;">Timestamp: 05 January 2026 | No-Reply Machine</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Student Login | SB-NOTES{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-box">
+        <div class="auth-header">
+            <h2>Student Login</h2>
+            <p class="copyright-text">© 2026 SB-NOTES Secure Gateway</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-messages">
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    <i class="fas fa-exclamation-circle"></i> {{ message }}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('login_student') }}" method="POST">
+            <div class="input-group">
+                <label for="user_id">User ID</label>
+                <input type="text" 
+                       id="user_id" 
+                       name="user_id" 
+                       placeholder="firstname.lastname@sbnotes.log" 
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" 
+                       id="password" 
+                       name="password" 
+                       placeholder="••••••••" 
+                       required>
+            </div>
+
+            <div class="security-note">
+                <p><i class="fas fa-shield-alt"></i> Any attempt to screenshot or share credentials will result in an immediate ban. © 2026 SB-NOTES</p>
+            </div>
+
+            <button type="submit" class="btn-auth">Login to Dashboard</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="/register">Register Here</a></p>
+            <p class="copyright-badge">© 2026 SB-NOTES. All Rights Reserved.</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .auth-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        padding: 20px;
+    }
+
+    .auth-box {
+        background: #fff;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+        border: 1px solid #f0f0f0;
+    }
+
+    .auth-header h2 {
+        color: #2c3e50;
+        margin-bottom: 5px;
+    }
+
+    .copyright-text {
+        font-size: 11px;
+        color: #95a5a6;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 25px;
+    }
+
+    /* Flash Message Styling */
+    .flash-messages {
+        margin-bottom: 20px;
+    }
+    
+    .alert {
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        margin-bottom: 10px;
+        text-align: left;
+    }
+
+    .alert-error, .alert-danger {
+        background: #fff5f5;
+        color: #c53030;
+        border: 1px solid #feb2b2;
+    }
+
+    .alert-success {
+        background: #f0fff4;
+        color: #276749;
+        border: 1px solid #9ae6b4;
+    }
+
+    .input-group {
+        text-align: left;
+        margin-bottom: 20px;
+    }
+
+    .input-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #34495e;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-sizing: border-box;
+        transition: 0.3s;
+    }
+
+    .input-group input:focus {
+        border-color: #3498db;
+        outline: none;
+        box-shadow: 0 0 5px rgba(52, 152, 219, 0.2);
+    }
+
+    .security-note {
+        background: #fff5f5;
+        border: 1px solid #feb2b2;
+        padding: 10px;
+        border-radius: 6px;
+        margin-bottom: 25px;
+    }
+
+    .security-note p {
+        font-size: 11px;
+        color: #c53030;
+        margin: 0;
+        line-height: 1.4;
+    }
+
+    .btn-auth {
+        width: 100%;
+        padding: 14px;
+        background: #2c3e50;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 16px;
+    }
+
+    .btn-auth:hover {
+        background: #34495e;
+        transform: translateY(-2px);
+    }
+
+    .auth-footer {
+        margin-top: 25px;
+        font-size: 14px;
+    }
+
+    .auth-footer a {
+        color: #3498db;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .copyright-badge {
+        display: block;
+        margin-top: 15px;
+        font-size: 10px;
+        color: #bdc3c7;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,73 @@
+{
+    "students": {
+        "srinjoy.biswas@sbnotes.log": {
+            "first_name": "srinjoy",
+            "last_name": "biswas",
+            "email": "srinjoyy.biswass@gmail.com",
+            "mobile": "None",
+            "age": null,
+            "password": "OT6RmfGU",
+            "department": "BCA",
+            "profile_photo": "profile_srinjoy.biswas.jpg",
+            "is_blocked": false,
+            "block_reason": "",
+            "history": [
+                "9269",
+                "5175"
+            ],
+            "penalty": "22222"
+        }
+    },
+    "admins": {
+        "admin@28": {
+            "password": "bca_554",
+            "name": "Main Admin",
+            "is_main": true
+        }
+    },
+    "departments": [
+        "BCA",
+        "B.Tech in Apparel & Production Management",
+        "B.Tech in Applied Electronics & Instrumentation Engineering",
+        "B.Tech in Electronics & Instrumentation Engineering",
+        "Bachelor in Architecture",
+        "B.Tech in Automobile Engineering",
+        "B.Tech in Biomedical Engineering",
+        "B.Tech in Biotechnology",
+        "B.Tech in Chemical Engineering",
+        "B.Tech in Civil & Environmental Engineering"
+    ],
+    "semesters": {
+        "BCA": [
+            "Semester 1",
+            "Semester 2",
+            "Semester 3",
+            "Semester 4",
+            "Semester 5",
+            "Semester 6",
+            "Semester 7",
+            "Semester 8"
+        ],
+        "B.Tech in Apparel & Production Management": [],
+        "B.Tech in Applied Electronics & Instrumentation Engineering": [],
+        "B.Tech in Electronics & Instrumentation Engineering": [],
+        "Bachelor in Architecture": [],
+        "B.Tech in Automobile Engineering": [],
+        "B.Tech in Biomedical Engineering": [],
+        "B.Tech in Biotechnology": [],
+        "B.Tech in Chemical Engineering": [],
+        "B.Tech in Civil & Environmental Engineering": []
+    },
+    "subjects": [
+        {
+            "id": "7145",
+            "name": "Values and Ethics in Profession ",
+            "code": "HU301",
+            "dept": "B.Tech in Chemical Engineering",
+            "sem": "Semester 1",
+            "file": "java-for-dummies.pdf"
+        }
+    ],
+    "logs": [],
+    "offers": []
+}
